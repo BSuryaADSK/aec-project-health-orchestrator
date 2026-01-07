@@ -1,0 +1,6 @@
+@DiagnosticsService_HostAddress = http://localhost:5258
+
+GET {{DiagnosticsService_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

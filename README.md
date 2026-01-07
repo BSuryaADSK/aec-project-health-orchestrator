@@ -94,7 +94,89 @@ This is a **personal, educational side project**.
 
 ---
 
+## Repository Structure
+
+This is a **monorepo** containing all microservices and infrastructure:
+
+```
+/docs                      # Documentation
+  /architecture            # System architecture docs
+  /adr                     # Architecture Decision Records
+/src                       # Source code
+  /gateway                 # API Gateway (.NET 8) - Port 7001
+  /health-service          # Health monitoring (.NET 8) - Port 7002
+  /diagnostics-service     # Diagnostics engine (.NET 8) - Port 7003
+  /webhooks-service        # Webhooks handler (.NET 8) - Port 7004
+  /issues-service          # Issues API wrapper (.NET 8) - Port 7005
+  /agent-service           # Agentic orchestrator (Python/FastAPI) - Port 8000
+  /ui                      # Frontend application - TBD
+/infra                     # Infrastructure
+  /docker                  # Docker configurations
+  /local-de                # Local development environment
+```
+
+---
+
+## Getting Started
+
+### Quick Start
+
+See the [Quick Start Guide](docs/QUICK-START.md) for instructions on running the services locally.
+
+### Documentation
+
+- 📖 [Services Overview](docs/architecture/services-overview.md) - Detailed service documentation
+- 🚀 [Quick Start Guide](docs/QUICK-START.md) - Run services locally
+- 🔧 [Troubleshooting Guide](docs/TROUBLESHOOTING.md) - Common issues and solutions
+- 📋 [Architecture Decision Records](docs/adr/) - Design decisions and rationale
+
+### Prerequisites
+
+- .NET 8.0 SDK (for C# services)
+- Python 3.11+ (for agent service)
+- Docker & Docker Compose (optional, for infrastructure)
+- Your favorite IDE (VS Code, Visual Studio, Rider, PyCharm)
+
+### Running Services
+
+Each service can be run independently:
+
+```powershell
+# C# Services
+cd src/gateway/Gateway
+dotnet run
+
+# Python Agent Service
+cd src/agent-service
+.\run.ps1 -Setup  # First time only
+.\run.ps1 -Dev
+
+# ... (see Quick Start Guide for more)
+```
+
+**C# Services** expose:
+- **Swagger UI**: `https://localhost:700X/swagger` (where X = 1-5)
+- **Health Check**: `https://localhost:700X/healthz`
+
+**Python Agent Service** exposes:
+- **Swagger UI**: `http://localhost:8000/swagger`
+- **Health Check**: `http://localhost:8000/healthz`
+- **ReDoc**: `http://localhost:8000/redoc`
+
+---
+
 ## Status
 
 🚧 **Work in progress**  
 The project is being developed incrementally following a structured, multi-phase roadmap focused on backend engineering, system design, and agentic AI workflows.
+
+### Current Phase: Infrastructure Setup
+
+- ✅ Monorepo structure defined
+- ✅ C# service skeletons initialized (.NET 8)
+- ✅ Python agent service skeleton (FastAPI)
+- ✅ Agent service refactored to production structure
+- ✅ Standardized ports and health checks
+- ✅ Swagger/OpenAPI documentation enabled
+- 🔄 Docker Compose setup (in progress)
+- 🔄 Local development environment (in progress)

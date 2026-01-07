@@ -1,0 +1,40 @@
+# FastAPI and ASGI server
+fastapi>=0.115.0
+uvicorn[standard]>=0.30.0
+pydantic>=2.10.0
+pydantic-settings>=2.5.0
+
+# HTTP client
+httpx>=0.27.0
+requests>=2.31.0
+
+# LLM and AI libraries (commented out - install when needed)
+# langchain>=0.3.0
+# langchain-community>=0.3.0
+# llama-index>=0.11.0
+# ollama>=0.4.0
+
+# Message queue (RabbitMQ)
+# pika>=1.3.2
+
+# Database
+# psycopg2-binary>=2.9.9
+# sqlalchemy>=2.0.25
+
+# Redis
+# redis>=5.0.1
+
+# Logging and monitoring
+python-json-logger>=2.0.7
+
+# Environment management
+python-dotenv>=1.0.0
+
+# Testing (optional)
+pytest>=8.0.0
+pytest-asyncio>=0.24.0
+
+# Code quality (optional)
+black>=24.0.0
+flake8>=7.0.0
+mypy>=1.11.0
